@@ -1,0 +1,44 @@
+---
+title: "Series01-Git"
+author: "COUDRAY Lola"
+date: last-modified
+date-format: "YYYY-MM-DD" 
+format: 
+  html:
+    toc: true
+    embed-ressources: true
+    code-fold: true
+    number-sections: true
+    html-math-method: katex
+editor: source
+
+---
+# load librairies
+
+```{r}
+#| message: FALSE
+library(tidyverse)
+```
+
+
+
+# Load the data
+
+```{r}
+perf.data=read.csv("data/PrePost.csv", stringsAsFactors = TRUE)
+perf.data$time<- factor(perf.data$time, levels= rev(levels(perf.data$time)))
+summary(perf.data)
+```
+
+
+# Create a boxplot of perf as a function time
+
+
+```{r}
+ggplot(perf.data, aes(x = time, y = perf)) +
+  geom_boxplot() +
+  labs(title = "Boxplot of Scores by Time", x = "Time", y = "Performance") +
+  theme_minimal()
+```
+
+
